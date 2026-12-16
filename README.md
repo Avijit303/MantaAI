@@ -1,6 +1,8 @@
 # Manta AI
 
-![Manta AI navigation tank](preview.png)
+**[Launch the live simulator](https://avijit303.github.io/MantaAI/)** · No installation required
+
+[![Launch the Manta AI navigation tank](preview.png)](https://avijit303.github.io/MantaAI/)
 
 Steer a virtual robotic ray through three underwater environments, or watch a small neural network steer it. Open index.html in a modern browser. No installation, server or external API is needed.
 

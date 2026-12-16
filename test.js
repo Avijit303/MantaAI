@@ -1,0 +1,10 @@
+const assert = require('node:assert/strict')
+const train = require('./brain')
+const steer = train()
+const open = [0,0,0,0,0,0,0]
+assert(steer([...open,1]) > 0)
+assert(steer([...open,-1]) < 0)
+assert(steer([0,0,1,0,0,0,0,0]) > 0)
+assert(steer([0,0,0,0,1,0,0,0]) < 0)
+assert.equal(steer([...open,1]), train()([...open,1]))
+console.log('Steering and reproducibility checks passed')

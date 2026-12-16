@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manta AI · Biorobotics lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#071418;color:#edf6ef;font:15px 'Segoe UI',sans-serif}main{width:min(1280px,94%);margin:auto;padding:26px 0}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}header{border-bottom:1px solid #284046;padding-bottom:21px}h1{font-size:25px;letter-spacing:-1px;margin:0}b,em{color:#82f4cb;font-style:normal}.mono,small,label,footer{font:12px Consolas,monospace;letter-spacing:1px;color:#9db9bc}h2{font-size:clamp(26px,3vw,40px);font-weight:500;letter-spacing:-1.2px;margin:24px 0 6px}p{color:#aec4c4;margin:0 0 22px;line-height:1.5}.grid{display:grid;grid-template-columns:1fr 280px;gap:16px}section,aside{background:#102329;border:1px solid #294249;border-radius:18px;overflow:hidden}section{display:flex;flex-direction:column}canvas{display:block;width:100%;cursor:crosshair;touch-action:none;margin:auto}footer{padding:16px;flex-wrap:wrap}aside{padding:20px;display:grid;gap:17px}button,select{border:1px solid #395258;background:#172f36;color:#efffff;padding:11px;border-radius:9px;font:600 14px 'Segoe UI';cursor:pointer;flex:1;min-width:0}button:hover{border-color:#82f4cb}.on{background:#82f4cb;color:#062724}.stat{font-size:25px;font-weight:500}hr{border:0;border-top:1px solid #2c464b;width:100%;margin:0}input{accent-color:#82f4cb}input[type=range]{width:100%}#bars{display:flex;gap:6px;align-items:end;height:48px}i{background:#78dfc2;flex:1;border-radius:4px;min-height:3px}#hint{margin:14px 0;font-size:14px}svg{vertical-align:middle;margin-right:10px} @media(max-width:850px){.grid{grid-template-columns:1fr}header small{display:none}main{padding:15px 0}aside{gap:12px}}
+</style>
+<main><header><h1><svg viewBox="0 0 46 32" width="46"><path fill="#82f4cb" d="M0 2Q17 4 23 0Q29 4 46 2L27 19L23 32L19 19Z"/><path fill="#071418" d="M8 6L23 13L38 6L23 17Z"/></svg>Manta <em>AI</em></h1><small>BIOROBOTICS &nbsp; / &nbsp; SIMULATION LAB</small><b id="live">● &nbsp; Live</b></header>
+<h2>Underwater navigation</h2><p>Place a gold beacon anywhere in open water. Watch the ray sense the reef and steer toward it.</p>
+<div class="grid"><section><canvas width="1800" height="1120" aria-label="Virtual reef tank. Click to place a target."></canvas>
+<footer><span><b>◈</b> &nbsp;MANTA / 01</span><span style="color:#ffd581">◎ &nbsp;BEACON</span><span id="status">SEEKING</span></footer></section>
+<aside><small>CONTROL MODE</small><div class="row"><button id="auto" class="on">Neural AI</button><button id="manual">Manual</button></div>
+<div class="row"><small>BEACONS</small><small>RANGE</small></div><div class="row stat"><span id="hits">0</span><span id="dist"></span></div><hr>
+<div class="row"><small>PROXIMITY</small><label><input id="rays" type="checkbox" checked> Sonar</label></div>
+<div id="bars"></div><div class="row"><small>LEFT</small><small>RIGHT</small></div><hr>
+<label>FIN POWER <b id="power"></b></label><input id="thrust" type="range" min="25" max="100" value="65" aria-label="Fin power">
+<div class="row"><select id="scene" aria-label="Environment"><option>Coral garden</option><option>Open ocean</option><option>Rock channel</option></select></div>
+<div class="row"><button id="pause">Pause</button><button id="reset">Reset</button></div></aside></div>
+<p id="hint">Seven virtual sonar beams feed the steering network. Brighter, taller bars mean closer obstacles.</p>
+</main><script src="brain.js"></script><script src="tank.js"></script></html>
